@@ -45,4 +45,13 @@ All commands are run from the root of the project, from a terminal:
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
 "# tienda-astro" 
-"# tienda-astro" 
+
+// TRABAJO GRUPAL //
+// Estudiantes: Andrés Cedillo Martínez, David Gonzales y Kevin Bueno
+// Instituto Particular: Sudamericano
+// Materia: Diseño Web (Ciclo 1)
+// Carrera: Desarrollo de Software
+// Tema: Tienda Austro con ASTRO 
+// Fecha: jueves, 3 de diciembre de 2026
+// Vercel Link: tienda-astro-zeta.vercel.app
+// GitHub Link: https://github.com/sacedillo005-dotcom/tienda-astro.git
