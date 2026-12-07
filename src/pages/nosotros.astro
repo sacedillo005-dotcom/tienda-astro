@@ -1,0 +1,85 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Beneficio from "../components/Beneficio.astro";
+---
+
+<Layout
+  titulo="Nosotros"
+  descripcion="Conoce la historia y el compromiso de Tienda Austro con los artesanos de la región."
+>
+  <section class="presentacion">
+    <p class="sobrelinea">Nuestra historia</p>
+    <h1>Tradición del Austro, hecha para compartir</h1>
+    <p>
+      En Tienda Austro reunimos artesanías elaboradas por manos talentosas de Cuenca
+      y sus alrededores. Cada pieza celebra los saberes de nuestra región y el
+      trabajo de quienes los mantienen vivos.
+    </p>
+  </section>
+
+  <section class="valores" aria-labelledby="valores-titulo">
+    <p class="sobrelinea">Lo que nos inspira</p>
+    <h2 id="valores-titulo">Comprar aquí significa</h2>
+    <div class="grilla-beneficios">
+      <Beneficio
+        icono="⌂"
+        titulo="Origen local"
+        texto="Acercamos a nuestros clientes el talento de artesanos de Cuenca y el Austro."
+      />
+      <Beneficio
+        icono="✦"
+        titulo="Hecho a mano"
+        texto="Cada producto conserva técnicas y detalles que hacen única a cada pieza."
+      />
+      <Beneficio
+        icono="♡"
+        titulo="Compra con propósito"
+        texto="Al elegir una artesanía, apoyas el trabajo y la tradición de comunidades locales."
+      />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .presentacion {
+    padding: clamp(32px, 7vw, 64px);
+    border-radius: var(--radio);
+    background: var(--paja);
+  }
+
+  .sobrelinea {
+    margin: 0;
+    color: var(--principal);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    max-width: 720px;
+    margin: 8px 0 16px;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+  }
+
+  .presentacion > p:last-child {
+    max-width: 700px;
+    margin: 0;
+    color: var(--suave);
+    font-size: 1.1rem;
+  }
+
+  .valores {
+    margin-top: 48px;
+  }
+
+  h2 {
+    margin: 6px 0 20px;
+  }
+
+  .grilla-beneficios {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+  }
+</style>
