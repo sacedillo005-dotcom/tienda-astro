@@ -1,0 +1,141 @@
+---
+// categoria/[slug].astro · UNA plantilla → UNA página por categoría
+// /categoria/sombreros · /categoria/ceramica · /categoria/joyeria ...
+// Los corchetes [slug] dicen: "esta parte de la ruta cambia".
+import Layout from "../../layouts/Layout.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import Sidebar from "../../components/Sidebar.astro";
+import Migas from "../../components/Migas.astro";
+import { productos, categorias, crearSlug } from "../../data/productos.js";
+
+// getStaticPaths: le dice a Astro QUÉ páginas crear al compilar.
+// Devuelve una lista: cada elemento es una página.
+export function getStaticPaths() {
+  return categorias.map((categoria) => ({
+    params: { slug: crearSlug(categoria) }, // lo que va en la URL
+    props: { categoria }, // datos que recibe la página
+  }));
+}
+
+const { categoria } = Astro.props;
+const deEsta = productos.filter((p) => p.categoria === categoria);
+const otrasCategorias = categorias.filter((nombre) => nombre !== categoria);
+
+---
+
+<Layout
+  titulo={categoria}
+  descripcion={`Productos de la categoría ${categoria} en Tienda Austro`}
+>
+  <Migas
+    pasos={[
+      { texto: "Inicio", href: "/" },
+      { texto: "Productos", href: "/productos" },
+      { texto: categoria },
+    ]}
+  />
+
+  <div class="categoria-pagina">
+    <header class="titulo-categoria">
+      <p class="sobrelinea">Categoría</p>
+      <h1>{categoria}</h1>
+      <p>{deEsta.length} {deEsta.length === 1 ? "producto" : "productos"}</p>
+    </header>
+
+    <Sidebar />
+
+    <section class="productos-categoria" aria-label={`Productos de ${categoria}`}>
+      <nav class="otras-categorias" aria-label="Otras categorías">
+        <span>Explorar:</span>
+        {otrasCategorias.map((nombre) => (
+          <a href={`/categoria/${crearSlug(nombre)}`}>{nombre}</a>
+        ))}
+      </nav>
+
+      <div class="grilla">
+        {deEsta.map((producto) => <ProductCard {...producto} />)}
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .categoria-pagina {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    grid-template-areas:
+      "titulo titulo"
+      "lateral principal";
+    gap: 8px 32px;
+    align-items: start;
+  }
+
+  .titulo-categoria {
+    grid-area: titulo;
+  }
+
+  .sobrelinea {
+    margin: 0;
+    color: var(--principal);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: 6px 0;
+  }
+
+  .titulo-categoria > p:last-child {
+    margin: 0 0 16px;
+    color: var(--suave);
+  }
+
+  .categoria-pagina :global(.lateral) {
+    grid-area: lateral;
+  }
+
+  .productos-categoria {
+    grid-area: principal;
+    min-width: 0;
+  }
+
+  .otras-categorias {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 18px;
+  }
+
+  .otras-categorias span {
+    color: var(--suave);
+    font-weight: 700;
+  }
+
+  .otras-categorias a {
+    padding: 6px 10px;
+    border: 1px solid #ccd0c4;
+    border-radius: 999px;
+    color: var(--principal);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .otras-categorias a:hover {
+    border-color: var(--principal);
+    background: var(--paja);
+  }
+
+  @media (max-width: 800px) {
+    .categoria-pagina {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "titulo"
+        "lateral"
+        "principal";
+      row-gap: 24px;
+    }
+  }
+</style>

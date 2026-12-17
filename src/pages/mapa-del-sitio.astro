@@ -1,0 +1,300 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Migas from "../components/Migas.astro";
+import { menuPrincipal } from "../data/navegacion.js";
+import { categorias, crearSlug, productos } from "../data/productos.js";
+
+const enlacesInicio = menuPrincipal.filter((enlace) => enlace.href.startsWith("/#"));
+const paginas = menuPrincipal.filter((enlace) => !enlace.href.startsWith("/#"));
+---
+
+<Layout
+  titulo="Mapa del sitio"
+  descripcion="Mapa de navegación de las páginas, categorías y productos de Tienda Austro"
+>
+  <Migas pasos={[{ texto: "Inicio", href: "/" }, { texto: "Mapa del sitio" }]} />
+
+  <section class="seccion">
+    <header class="titulo-mapa">
+      <p class="sobrelinea">Arquitectura de información</p>
+      <h1>Mapa de navegación</h1>
+      <p>Estructura del sitio y rutas del catálogo artesanal.</p>
+    </header>
+
+    <div class="mapa-estructura" aria-label="Jerarquía de navegación del sitio">
+      <section class="columna-inicio" aria-labelledby="inicio-mapa">
+        <h2 id="inicio-mapa">01 Inicio</h2>
+        <a class="nodo nodo-inicio" href="/">
+          <strong>Inicio</strong>
+          <code>/</code>
+        </a>
+        <ul class="secciones-inicio">
+          {
+            enlacesInicio.map((enlace) => (
+              <li><a href={enlace.href}>{enlace.texto}</a></li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <nav class="columna-paginas" aria-labelledby="paginas-mapa">
+        <h2 id="paginas-mapa">02 Páginas</h2>
+        <ul class="lista-paginas">
+          {
+            paginas.map((enlace) => (
+              <li>
+                <a class="nodo" href={enlace.href}>
+                  <strong>{enlace.texto}</strong>
+                  <code>{enlace.href}</code>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <section class="columna-catalogo" aria-label="Categorías y fichas de producto">
+        <div class="encabezados-catalogo">
+          <h2>03 Categorías</h2>
+          <h2>04 Fichas de producto</h2>
+        </div>
+        <div class="ramas-catalogo">
+          {
+            categorias.map((categoria) => {
+              const slug = crearSlug(categoria);
+              const deEstaCategoria = productos.filter((producto) => producto.categoria === categoria);
+
+              return (
+                <div class="rama-categoria">
+                  <a class="nodo nodo-categoria" href={`/categoria/${slug}`}>
+                    <strong>{categoria}</strong>
+                    <code>/categoria/{slug}</code>
+                  </a>
+                  <ul class="lista-productos">
+                    {deEstaCategoria.map((producto) => (
+                      <li>
+                        <a class="nodo" href={`/producto/${producto.id}`}>
+                          <strong>{producto.nombre}</strong>
+                          <span class="precio">${producto.precio.toFixed(2)}</span>
+                          <code>/producto/{producto.id}</code>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })
+          }
+        </div>
+      </section>
+    </div>
+
+    <p class="nota-rutas">
+      <strong>Nota de rutas</strong>
+      Los enlaces y productos se generan desde la navegación y el catálogo actuales.
+    </p>
+  </section>
+</Layout>
+
+<style>
+  .titulo-mapa {
+    padding-bottom: 24px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid rgba(46, 42, 38, 0.2);
+  }
+
+  .sobrelinea {
+    margin: 0;
+    color: var(--principal);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: 6px 0;
+    color: #29483d;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+  }
+
+  .titulo-mapa > p:last-child {
+    margin: 0;
+    color: var(--suave);
+    font-size: 1.1rem;
+  }
+
+  .mapa-estructura {
+    display: grid;
+    grid-template-columns: minmax(120px, 0.7fr) minmax(170px, 0.95fr) minmax(0, 2.5fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .mapa-estructura h2 {
+    margin: 0 0 24px;
+    color: var(--principal);
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .columna-inicio,
+  .columna-paginas {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+  }
+
+  .nodo {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding: 10px 12px;
+    border: 1px solid #ccd0c4;
+    border-radius: 8px;
+    background: #fffdf7;
+    color: #29483d;
+    text-decoration: none;
+  }
+
+  .nodo:hover {
+    border-color: var(--principal);
+    background: var(--paja);
+  }
+
+  .nodo-inicio {
+    align-self: flex-start;
+    border-color: #29483d;
+    background: #29483d;
+    color: #fff;
+  }
+
+  .nodo-inicio:hover {
+    background: #29483d;
+    color: #fff;
+  }
+
+  .nodo code {
+    overflow-wrap: anywhere;
+    color: var(--suave);
+    font-size: 0.8rem;
+  }
+
+  .precio {
+    color: var(--principal);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .nodo-inicio code {
+    color: #e7eadf;
+  }
+
+  .secciones-inicio,
+  .lista-paginas,
+  .lista-productos {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .secciones-inicio {
+    margin-top: 14px;
+    padding-left: 12px;
+    border-left: 1px solid #9ba799;
+  }
+
+  .secciones-inicio a {
+    color: var(--suave);
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+
+  .secciones-inicio a:hover {
+    color: var(--principal);
+    text-decoration: underline;
+  }
+
+  .encabezados-catalogo,
+  .rama-categoria {
+    display: grid;
+    grid-template-columns: minmax(140px, 0.85fr) minmax(190px, 1.3fr);
+    gap: 14px;
+  }
+
+  .ramas-catalogo {
+    display: grid;
+    gap: 12px;
+  }
+
+  .encabezados-catalogo h2 {
+    margin-bottom: 24px;
+  }
+
+  .rama-categoria {
+    align-items: center;
+  }
+
+  .lista-productos {
+    padding-left: 14px;
+    border-left: 1px solid #9ba799;
+  }
+
+  .nodo-categoria {
+    height: 100%;
+  }
+
+  .nota-rutas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin: 32px 0 0;
+    padding-top: 18px;
+    border-top: 1px solid rgba(46, 42, 38, 0.2);
+    color: var(--suave);
+  }
+
+  .nota-rutas strong {
+    color: var(--principal);
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 900px) {
+    .mapa-estructura {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+      gap: 28px 20px;
+    }
+
+    .columna-catalogo {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .mapa-estructura {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .columna-catalogo {
+      grid-column: auto;
+    }
+
+    .encabezados-catalogo {
+      display: none;
+    }
+
+    .rama-categoria {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+
+    .lista-productos {
+      margin-left: 12px;
+    }
+  }
+</style>

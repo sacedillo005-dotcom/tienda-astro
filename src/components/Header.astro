@@ -1,20 +1,8 @@
 ---
-// Header.astro · Encabezado con logo y menú de navegación
-// Astro.url.pathname nos dice en qué página estamos,
-// así marcamos el enlace activo sin escribirlo a mano.
-// replace quita la "/" final: "/productos/" → "/productos" ("/" queda igual)
-const rutaActual = Astro.url.pathname.replace(/(.)\/$/, "$1");
+// Header.astro · Encabezado con menú compartido
+import { menuPrincipal, esActivo } from "../data/navegacion.js";
 
-const enlaces = [
-  { texto: "Bienvenida", href: "/#inicio" },
-  { texto: "Destacados", href: "/#destacados" },
-  { texto: "Categorías", href: "/#categorias" },
-  { texto: "Beneficios", href: "/#beneficios" },
-  { texto: "Llamado", href: "/#llamado" },
-  { texto: "Productos", href: "/productos" },
-  { texto: "Nosotros", href: "/nosotros" },
-  { texto: "Contacto", href: "/contacto" },
-];
+const rutaActual = Astro.url.pathname.replace(/(.)\/$/, "$1");
 ---
 
 <header class="encabezado">
@@ -24,12 +12,26 @@ const enlaces = [
       <span>Tienda Austro</span>
     </a>
 
+    <button
+      class="boton-menu"
+      type="button"
+      aria-expanded="false"
+      aria-controls="menu-principal"
+    >
+      <span class="icono-menu" aria-hidden="true"></span>
+      Menú
+    </button>
+
     <nav aria-label="Principal">
-      <ul class="menu">
+      <ul class="menu" id="menu-principal">
         {
-          enlaces.map((enlace) => (
+          menuPrincipal.map((enlace) => (
             <li>
-              <a href={enlace.href} class={rutaActual === enlace.href ? "activo" : ""}>
+              <a
+                href={enlace.href}
+                class={esActivo(enlace.href, rutaActual) ? "activo" : ""}
+                aria-current={esActivo(enlace.href, rutaActual) ? "page" : undefined}
+              >
                 {enlace.texto}
               </a>
             </li>
@@ -39,6 +41,26 @@ const enlaces = [
     </nav>
   </div>
 </header>
+
+<script>
+  const boton = document.querySelector<HTMLButtonElement>(".boton-menu");
+  const menu = document.querySelector<HTMLUListElement>("#menu-principal");
+
+  boton?.addEventListener("click", () => {
+    const abierto = boton.getAttribute("aria-expanded") === "true";
+    boton.setAttribute("aria-expanded", String(!abierto));
+    menu?.classList.toggle("abierto", !abierto);
+  });
+
+  document.addEventListener("keydown", (evento) => {
+    if (evento.key !== "Escape") return;
+    if (boton?.getAttribute("aria-expanded") !== "true") return;
+
+    boton.setAttribute("aria-expanded", "false");
+    menu?.classList.remove("abierto");
+    boton.focus();
+  });
+</script>
 
 <style>
   .encabezado {
@@ -54,6 +76,7 @@ const enlaces = [
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 20px;
   }
 
@@ -94,15 +117,56 @@ const enlaces = [
     background: var(--principal);
   }
 
-  @media (max-width: 480px) {
+  .boton-menu {
+    display: none;
+  }
+
+  .boton-menu:focus-visible,
+  .menu a:focus-visible {
+    outline: 2px solid var(--paja);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 700px) {
     .barra {
-      align-items: flex-start;
-      flex-direction: column;
+      gap: 12px;
+    }
+
+    .boton-menu {
+      display: inline-flex;
+      align-items: center;
       gap: 8px;
+      margin-left: auto;
+      padding: 8px 12px;
+      border: 2px solid var(--paja);
+      border-radius: 999px;
+      background: transparent;
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .icono-menu {
+      width: 18px;
+      height: 2px;
+      background: currentColor;
+      box-shadow: 0 -6px 0 currentColor, 0 6px 0 currentColor;
     }
 
     .barra nav {
       width: 100%;
+      flex-basis: 100%;
+    }
+
+    .menu {
+      display: none;
+      flex-direction: column;
+      padding-top: 4px;
+    }
+
+    .menu.abierto {
+      display: flex;
     }
 
     .menu a {

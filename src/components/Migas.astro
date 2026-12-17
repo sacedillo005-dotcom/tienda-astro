@@ -1,0 +1,67 @@
+---
+// Migas.astro · Migas de pan (breadcrumbs)
+// Muestran dónde estás dentro del sitio: Inicio › Cerámica › Jarrón
+// Recibe un arreglo de pasos: [{ texto, href }, ...]
+// El ÚLTIMO paso es la página actual: va sin enlace.
+interface Props {
+  pasos: { texto: string; href?: string }[];
+}
+
+const { pasos = [] }: Props = Astro.props;
+---
+
+{
+  pasos.length > 0 && (
+    <nav class="migas" aria-label="Ruta de navegación">
+      <ol>
+        {pasos.map((paso, i) => (
+          <li aria-current={i === pasos.length - 1 ? "page" : undefined}>
+            {i > 0 && <span class="separador" aria-hidden="true">›</span>}
+            {i < pasos.length - 1 && paso.href ? (
+              <a href={paso.href}>{paso.texto}</a>
+            ) : (
+              paso.texto
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )
+}
+
+<style>
+  .migas ol {
+    list-style: none;
+    margin: 0 0 18px;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    font-size: 0.9rem;
+    color: var(--suave);
+  }
+
+  .migas li {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .separador {
+    color: var(--principal);
+  }
+
+  .migas a {
+    color: var(--principal);
+    text-decoration: none;
+  }
+
+  .migas a:hover {
+    text-decoration: underline;
+  }
+
+  .migas [aria-current="page"] {
+    color: var(--texto);
+    font-weight: 700;
+  }
+</style>

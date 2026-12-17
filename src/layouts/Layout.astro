@@ -21,9 +21,10 @@ const { titulo, descripcion = "Artesanías de Cuenca y del Austro ecuatoriano" }
     <title>{titulo} | Tienda Austro</title>
   </head>
   <body>
+    <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
     <Header />
 
-    <main class="contenido">
+    <main class="contenido" id="contenido" tabindex="-1">
       <!-- Aquí "cae" el contenido de cada página -->
       <slot />
     </main>
@@ -74,6 +75,23 @@ const { titulo, descripcion = "Artesanías de Cuenca y del Austro ecuatoriano" }
     background: var(--fondo);
     color: var(--texto);
     line-height: 1.6;
+  }
+
+  .saltar-contenido {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 1000;
+    transform: translateY(-150%);
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--oscuro);
+    font-weight: 700;
+  }
+
+  .saltar-contenido:focus {
+    transform: translateY(0);
   }
 
   .encabezado {

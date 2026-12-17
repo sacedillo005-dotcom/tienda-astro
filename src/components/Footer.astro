@@ -1,10 +1,18 @@
 ---
 // Footer.astro · Pie de página
-// Se puede usar JavaScript en el frontmatter: aquí calculamos el año.
+import { menuPrincipal } from "../data/navegacion.js";
+
 const anio = new Date().getFullYear();
 ---
 
 <footer class="pie">
+  <nav aria-label="Navegación del pie">
+    {
+      menuPrincipal.map((enlace) => (
+        <a href={enlace.href}>{enlace.texto}</a>
+      ))
+    }
+  </nav>
   <p>Precios en dólares · IVA 15 % incluido · Envíos dentro de Cuenca</p>
   <p>&copy; {anio} Tienda Austro · Proyecto académico de Diseño Web · ITSP Sudamericano</p>
 </footer>
@@ -19,5 +27,17 @@ const anio = new Date().getFullYear();
 
   .pie p {
     margin: 4px 0;
+  }
+
+  .pie nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 18px;
+    margin-bottom: 12px;
+  }
+
+  .pie nav a {
+    color: #fff;
   }
 </style>

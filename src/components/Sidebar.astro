@@ -15,7 +15,7 @@ const precioMaximo = Math.max(...precios);
       {
         categorias.map((cat) => (
           <li>
-            <a href={`#${crearSlug(cat)}`}>
+            <a href={`/categoria/${crearSlug(cat)}`}>
               {cat}
               <span class="cuenta">{productos.filter((p) => p.categoria === cat).length}</span>
             </a>
