@@ -89,6 +89,42 @@ export const productos = [
     descripcion: "Juguete de esferas de chaquira, hecho a mano con cuentas de colores y alambre.",
     destacado: true,
   },
+  {
+    id: 10,
+    nombre: "Cuenco de barro artesanal",
+    categoria: "Cerámica",
+    precio: 16.5,
+    imagen: "/img/cuenco.jpe",
+    descripcion: "Cuenco de barro para servir, elaborado y acabado a mano.",
+    destacado: false,
+  },
+  {
+    id: 11,
+    nombre: "Bolso de paja con asa tejida",
+    categoria: "Accesorios",
+    precio: 26.0,
+    imagen: "/img/bolso1.png",
+    descripcion: "Bolso artesanal de paja con asa tejida, práctico para el día a día.",
+    destacado: false,
+  },
+   {
+    id: 12,
+    nombre: "Aros",
+    categoria: "Textiles",
+    precio: 8.0,
+    imagen: "/img/aros.jpg",
+    descripcion: "Aros artesanales tejidos con lana de colores.",
+    destacado: true,
+  },
+  {
+    id: 13,
+    nombre: "Collar",
+    categoria: "Accesorios",
+    precio: 10.0,
+    imagen: "/img/collar.jpe",
+    descripcion: "Collar artesanal tejido de paja asa.",
+    destacado: true,
+  },
 ];
 
 // Convierte un texto en un "slug" para usarlo como id o ruta:

@@ -1,11 +1,14 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Migas from "../components/Migas.astro";
 ---
 
 <Layout
   titulo="Contacto"
   descripcion="Escríbenos si tienes preguntas sobre las artesanías y los envíos de Tienda Austro."
 >
+  <Migas pasos={[{ texto: "Inicio", href: "/" }, { texto: "Contacto" }]} />
+
   <header class="titulo-pagina">
     <p class="sobrelinea">Estamos para ayudarte</p>
     <h1>Contacto</h1>

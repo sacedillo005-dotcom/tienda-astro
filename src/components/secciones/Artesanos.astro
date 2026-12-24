@@ -1,32 +1,21 @@
 ---
-const talleres = [
-  {
-    nombre: "Manos de Chordeleg",
-    ciudad: "Chordeleg",
-    especialidad: "Filigrana artesanal",
-  },
-  {
-    nombre: "Tejidos de Gualaceo",
-    ciudad: "Gualaceo",
-    especialidad: "Macanas y textiles tradicionales",
-  },
-  {
-    nombre: "Paja Toquilla de Sígsig",
-    ciudad: "Sígsig",
-    especialidad: "Sombreros tejidos a mano",
-  },
-];
+import { artesanos } from "../../data/artesanos.js";
 ---
 
 <section class="seccion" id="artesanos" aria-labelledby="artesanos-titulo">
   <h2 id="artesanos-titulo">Nuestros artesanos</h2>
   <div class="talleres">
     {
-      talleres.map((taller) => (
+      artesanos.map((artesano) => (
         <article class="taller">
-          <h3>{taller.nombre}</h3>
-          <p class="ciudad">{taller.ciudad}</p>
-          <p>{taller.especialidad}</p>
+          <h3>
+            <a href={`/artesano/${artesano.slug}`}>{artesano.nombre}</a>
+          </h3>
+          <p class="ciudad">{artesano.ciudad}</p>
+          <p>{artesano.especialidad}</p>
+          <a class="enlace-artesano" href={`/artesano/${artesano.slug}`}>
+            Conocer al artesano
+          </a>
         </article>
       ))
     }
@@ -51,9 +40,26 @@ const talleres = [
     margin: 0 0 8px;
   }
 
+  h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  h3 a:hover,
+  .enlace-artesano:hover {
+    text-decoration: underline;
+  }
+
   p {
     margin: 0;
     color: var(--suave);
+  }
+
+  .enlace-artesano {
+    display: inline-block;
+    margin-top: 16px;
+    color: var(--principal);
+    font-weight: 700;
   }
 
   .ciudad {

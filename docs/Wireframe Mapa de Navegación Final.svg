@@ -1,0 +1,364 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="2900" viewBox="0 0 1800 2900" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Mapa de navegación final de Tienda Austro</title>
+  <desc id="descripcion">Mapa jerárquico con las páginas, categorías, trece productos, tres artesanos, tipos de navegación, tabla de páginas y justificación.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, "Segoe UI", sans-serif; fill: #2e2a26; }
+      .fondo { fill: #f5f2e8; }
+      .hoja { fill: #fffdf7; stroke: #d9d4c8; stroke-width: 2; }
+      .titulo { fill: #29483d; font-size: 46px; font-weight: 800; }
+      .subtitulo { fill: #6f665e; font-size: 21px; }
+      .sobrelinea { fill: #b5482f; font-size: 14px; font-weight: 700; letter-spacing: 2px; }
+      .seccion { fill: #29483d; font-size: 25px; font-weight: 800; }
+      .cabecera-columna { fill: #b5482f; font-size: 15px; font-weight: 800; letter-spacing: 1.2px; }
+      .panel { fill: #ffffff; stroke: #d9d4c8; stroke-width: 1.5; }
+      .nodo-inicio { fill: #29483d; stroke: #29483d; stroke-width: 2; }
+      .nodo-menu { fill: #edf3ec; stroke: #9fb6a4; stroke-width: 1.5; }
+      .nodo-pagina { fill: #fffdf7; stroke: #ccd0c4; stroke-width: 1.5; }
+      .nodo-categoria { fill: #eaf2f6; stroke: #9ebdce; stroke-width: 1.5; }
+      .nodo-producto { fill: #f4eff8; stroke: #c1afd0; stroke-width: 1.3; }
+      .nodo-artesano { fill: #fbf0e9; stroke: #d9ae92; stroke-width: 1.5; }
+      .nodo-titulo { font-size: 17px; font-weight: 700; }
+      .nodo-ruta { fill: #6f665e; font-family: Consolas, monospace; font-size: 13px; }
+      .tag { font-size: 12px; font-weight: 700; }
+      .texto { font-size: 16px; }
+      .texto-suave { fill: #6f665e; font-size: 15px; }
+      .menu-linea { fill: none; stroke: #426b56; stroke-width: 3; }
+      .lateral-linea { fill: none; stroke: #31749a; stroke-width: 3; }
+      .tarjeta-linea { fill: none; stroke: #815aa5; stroke-width: 2.5; }
+      .artesano-linea { fill: none; stroke: #bd642e; stroke-width: 2.5; }
+      .linea-fina { stroke: #d9d4c8; stroke-width: 1; }
+      .legend { font-size: 14px; font-weight: 700; }
+      .table-head { fill: #29483d; }
+      .table-head-text { fill: #ffffff; font-size: 15px; font-weight: 700; }
+      .table-row { font-size: 14px; }
+      .table-page { font-weight: 700; }
+      .table-url { fill: #615b54; font-family: Consolas, monospace; font-size: 13px; }
+      .table-level { fill: #426b56; font-size: 13px; font-weight: 700; }
+      .justificacion { fill: #e9eee4; stroke: #d2dccb; stroke-width: 1.5; }
+      .justificacion-titulo { fill: #29483d; font-size: 20px; font-weight: 800; }
+      .justificacion-texto { fill: #4c5148; font-size: 16px; }
+    </style>
+  </defs>
+
+  <rect class="fondo" width="1800" height="2900"/>
+  <rect class="hoja" x="24" y="24" width="1752" height="2852" rx="8"/>
+
+  <text class="sobrelinea" x="90" y="92">TIENDA AUSTRO · PARTE A</text>
+  <text class="titulo" x="90" y="150">Mapa de navegación</text>
+  <text class="subtitulo" x="92" y="190">Arquitectura completa del catálogo y sus rutas de acceso</text>
+  <text class="sobrelinea" x="1690" y="100" text-anchor="end">VERSIÓN FINAL</text>
+  <text class="texto-suave" x="1690" y="130" text-anchor="end">Datos contrastados con el sitio actual</text>
+  <line class="linea-fina" x1="90" y1="220" x2="1710" y2="220"/>
+
+  <text class="cabecera-columna" x="95" y="260">TIPOS DE NAVEGACIÓN</text>
+  <line class="menu-linea" x1="95" y1="292" x2="132" y2="292"/>
+  <text class="legend" x="142" y="297">Menú</text>
+  <line class="lateral-linea" x1="260" y1="292" x2="297" y2="292"/>
+  <text class="legend" x="307" y="297">Barra lateral / otras categorías</text>
+  <line class="tarjeta-linea" x1="560" y1="292" x2="597" y2="292"/>
+  <text class="legend" x="607" y="297">Tarjeta de producto</text>
+  <line class="artesano-linea" x1="810" y1="292" x2="847" y2="292"/>
+  <text class="legend" x="857" y="297">Enlace desde artesanos</text>
+  <circle cx="1095" cy="292" r="5" fill="#9a7a28"/>
+  <text class="legend" x="1108" y="297">Migas de pan</text>
+  <circle cx="1268" cy="292" r="5" fill="#6a5677"/>
+  <text class="legend" x="1281" y="297">Anterior / siguiente</text>
+  <circle cx="1500" cy="292" r="5" fill="#8e5a3c"/>
+  <text class="legend" x="1513" y="297">Pie de página</text>
+
+  <rect class="panel" x="60" y="330" width="1680" height="1030" rx="12"/>
+  <text class="cabecera-columna" x="95" y="380">01 · INICIO</text>
+  <text class="cabecera-columna" x="400" y="380">02 · PÁGINAS</text>
+  <text class="cabecera-columna" x="785" y="380">03 · CATEGORÍAS</text>
+  <text class="cabecera-columna" x="1105" y="380">04 · FICHAS DE PRODUCTO</text>
+
+  <path class="menu-linea" d="M300 730 H340 M340 446 V760 M340 446 H400 M340 570 H400 M340 665 H400 M340 760 H400"/>
+  <text class="tag" x="340" y="420" fill="#426b56">MENÚ PRINCIPAL</text>
+
+  <path class="lateral-linea" d="M660 446 H715 V436 M715 436 V1012 M715 436 H785 M715 536 H785 M715 628 H785 M715 700 H785 M715 892 H785"/>
+  <text class="tag" x="684" y="415" fill="#31749a">BARRA LATERAL</text>
+
+  <path class="tarjeta-linea" d="M975 436 H1055 M975 484 H1055 M975 532 H1055 M975 580 H1055 M975 628 H1055 M975 676 H1055 M975 724 H1055 M975 772 H1055 M975 820 H1055 M975 868 H1055 M975 916 H1055 M975 964 H1055 M975 1012 H1055 M1055 436 V1012 M1055 436 H1105 M1055 484 H1105 M1055 532 H1105 M1055 580 H1105 M1055 628 H1105 M1055 676 H1105 M1055 724 H1105 M1055 772 H1105 M1055 820 H1105 M1055 868 H1105 M1055 916 H1105 M1055 964 H1105 M1055 1012 H1105"/>
+
+  <rect class="nodo-inicio" x="95" y="690" width="205" height="80" rx="12"/>
+  <text x="197" y="724" text-anchor="middle" style="fill:#ffffff" font-size="21" font-weight="800">Inicio</text>
+  <text x="197" y="750" text-anchor="middle" style="fill:#e7eadf" font-family="Consolas, monospace" font-size="15">/</text>
+
+  <rect class="nodo-menu" x="400" y="410" width="260" height="72" rx="10"/>
+  <text class="nodo-titulo" x="420" y="439">Productos</text>
+  <text class="nodo-ruta" x="420" y="462">/productos · menú</text>
+
+  <rect class="nodo-pagina" x="400" y="535" width="260" height="70" rx="10"/>
+  <text class="nodo-titulo" x="420" y="563">Mapa del sitio</text>
+  <text class="nodo-ruta" x="420" y="585">/mapa-del-sitio · menú + pie</text>
+
+  <rect class="nodo-pagina" x="400" y="630" width="260" height="70" rx="10"/>
+  <text class="nodo-titulo" x="420" y="658">Contacto</text>
+  <text class="nodo-ruta" x="420" y="680">/contacto · menú + pie</text>
+
+  <rect class="nodo-pagina" x="400" y="725" width="260" height="70" rx="10"/>
+  <text class="nodo-titulo" x="420" y="753">Nosotros</text>
+  <text class="nodo-ruta" x="420" y="775">/nosotros · menú + pie</text>
+
+  <rect class="panel" x="400" y="830" width="320" height="205" rx="10"/>
+  <text class="nodo-titulo" x="420" y="860">Atajos de inicio</text>
+  <text class="texto-suave" x="420" y="885">Menú y pie · anclas de la página /</text>
+  <text class="nodo-ruta" x="420" y="915">/#inicio · /#destacados</text>
+  <text class="nodo-ruta" x="420" y="943">/#categorias · /#beneficios</text>
+  <text class="nodo-ruta" x="420" y="971">/#llamado</text>
+  <text class="texto-suave" x="420" y="1008">/#artesanos es el acceso a estas fichas.</text>
+
+  <rect class="nodo-categoria" x="785" y="416" width="190" height="40" rx="8"/>
+  <text class="nodo-titulo" x="880" y="442" text-anchor="middle">Sombreros · 1</text>
+
+  <rect class="nodo-categoria" x="785" y="500" width="190" height="72" rx="8"/>
+  <text class="nodo-titulo" x="880" y="542" text-anchor="middle">Cerámica · 3</text>
+
+  <rect class="nodo-categoria" x="785" y="608" width="190" height="40" rx="8"/>
+  <text class="nodo-titulo" x="880" y="634" text-anchor="middle">Joyería · 1</text>
+
+  <rect class="nodo-categoria" x="785" y="670" width="190" height="60" rx="8"/>
+  <text class="nodo-titulo" x="880" y="706" text-anchor="middle">Textiles · 2</text>
+
+  <rect class="nodo-categoria" x="785" y="834" width="190" height="116" rx="8"/>
+  <text class="nodo-titulo" x="880" y="896" text-anchor="middle">Accesorios · 6</text>
+
+  <g>
+    <rect class="nodo-producto" x="1105" y="419" width="590" height="34" rx="7"/>
+    <text class="texto" x="1120" y="442" font-weight="700">Sombrero de paja toquilla</text>
+    <text class="nodo-ruta" x="1680" y="442" text-anchor="end">/producto/1</text>
+
+    <rect class="nodo-producto" x="1105" y="467" width="590" height="34" rx="7"/>
+    <text class="texto" x="1120" y="490" font-weight="700">Jarrón de cerámica</text>
+    <text class="nodo-ruta" x="1680" y="490" text-anchor="end">/producto/2</text>
+
+    <rect class="nodo-producto" x="1105" y="515" width="590" height="34" rx="7"/>
+    <text class="texto" x="1120" y="538" font-weight="700">Taza de barro</text>
+    <text class="nodo-ruta" x="1680" y="538" text-anchor="end">/producto/5</text>
+
+    <rect class="nodo-producto" x="1105" y="563" width="590" height="34" rx="7"/>
+    <text class="texto" x="1120" y="586" font-weight="700">Cuenco de barro artesanal</text>
+    <text class="nodo-ruta" x="1680" y="586" text-anchor="end">/producto/10</text>
+
+    <rect class="nodo-producto" x="1105" y="611" width="590" height="34" rx="7"/>
+    <text class="texto" x="1120" y="634" font-weight="700">Aretes de filigrana</text>
+    <text class="nodo-ruta" x="1680" y="634" text-anchor="end">/producto/3</text>
+
+    <rect class="nodo-producto" x="1105" y="659" width="590" height="34" rx="7"/>
+    <text class="texto" x="1120" y="682" font-weight="700">Macana de Gualaceo</text>
+    <text class="nodo-ruta" x="1680" y="682" text-anchor="end">/producto/4</text>
+
+    <rect class="nodo-producto" x="1105" y="707" width="590" height="34" rx="7"/>
+    <text class="texto" x="1120" y="730" font-weight="700">Aros</text>
+    <text class="nodo-ruta" x="1680" y="730" text-anchor="end">/producto/12</text>
+
+    <rect class="nodo-producto" x="1105" y="755" width="590" height="34" rx="7"/>
+    <text class="texto" x="1120" y="778" font-weight="700">Bolso de paja</text>
+    <text class="nodo-ruta" x="1680" y="778" text-anchor="end">/producto/6</text>
+
+    <rect class="nodo-producto" x="1105" y="803" width="590" height="34" rx="7"/>
+    <text class="texto" x="1120" y="826" font-weight="700">Chanclas Havaianas Slim Lila Pastel</text>
+    <text class="nodo-ruta" x="1680" y="826" text-anchor="end">/producto/7</text>
+
+    <rect class="nodo-producto" x="1105" y="851" width="590" height="34" rx="7"/>
+    <text class="texto" x="1120" y="874" font-weight="700">Estatua de cabra Huichol</text>
+    <text class="nodo-ruta" x="1680" y="874" text-anchor="end">/producto/8</text>
+
+    <rect class="nodo-producto" x="1105" y="899" width="590" height="34" rx="7"/>
+    <text class="texto" x="1120" y="922" font-weight="700">Juego de Esferas Chaquira</text>
+    <text class="nodo-ruta" x="1680" y="922" text-anchor="end">/producto/9</text>
+
+    <rect class="nodo-producto" x="1105" y="947" width="590" height="34" rx="7"/>
+    <text class="texto" x="1120" y="970" font-weight="700">Bolso de paja con asa tejida</text>
+    <text class="nodo-ruta" x="1680" y="970" text-anchor="end">/producto/11</text>
+
+    <rect class="nodo-producto" x="1105" y="995" width="590" height="34" rx="7"/>
+    <text class="texto" x="1120" y="1018" font-weight="700">Collar</text>
+    <text class="nodo-ruta" x="1680" y="1018" text-anchor="end">/producto/13</text>
+  </g>
+
+  <rect class="panel" x="95" y="1070" width="1590" height="250" rx="12"/>
+  <text class="cabecera-columna" x="125" y="1110">02 · FICHAS DE ARTESANOS</text>
+  <text class="texto-suave" x="1650" y="1110" text-anchor="end">Inicio → sección Nuestros artesanos → ficha</text>
+  <path class="artesano-linea" d="M420 1212 H490 M490 1212 H530 M490 1212 H925 M490 1212 H1320"/>
+
+  <rect class="nodo-menu" x="125" y="1150" width="295" height="105" rx="10"/>
+  <text class="nodo-titulo" x="145" y="1185">Inicio · #artesanos</text>
+  <text class="nodo-ruta" x="145" y="1212">/#artesanos</text>
+  <text class="texto-suave" x="145" y="1238">Tarjeta de cada artesano</text>
+
+  <rect class="nodo-artesano" x="530" y="1150" width="350" height="105" rx="10"/>
+  <text class="nodo-titulo" x="550" y="1185">Manos de Chordeleg</text>
+  <text class="nodo-ruta" x="550" y="1212">/artesano/manos-de-chordeleg</text>
+  <text class="texto-suave" x="550" y="1238">Migas y volver a #artesanos</text>
+
+  <rect class="nodo-artesano" x="925" y="1150" width="350" height="105" rx="10"/>
+  <text class="nodo-titulo" x="945" y="1185">Tejidos de Gualaceo</text>
+  <text class="nodo-ruta" x="945" y="1212">/artesano/tejidos-de-gualaceo</text>
+  <text class="texto-suave" x="945" y="1238">Migas y volver a #artesanos</text>
+
+  <rect class="nodo-artesano" x="1320" y="1150" width="335" height="105" rx="10"/>
+  <text class="nodo-titulo" x="1340" y="1185">Paja Toquilla de Sígsig</text>
+  <text class="nodo-ruta" x="1340" y="1212">/artesano/paja-toquilla-de-sigsig</text>
+  <text class="texto-suave" x="1340" y="1238">Migas y volver a #artesanos</text>
+
+  <text class="texto-suave" x="95" y="1340">En las fichas de producto, las migas regresan por Inicio → Productos → Categoría; anterior / siguiente sigue el orden del catálogo (1 → 13).</text>
+
+  <text class="seccion" x="90" y="1430">Tabla de páginas y destinos</text>
+  <text class="texto-suave" x="90" y="1465">26 páginas de contenido + 6 anclas de inicio + la página de error 404. Rutas comprobadas con el catálogo actual.</text>
+
+  <rect class="table-head" x="80" y="1490" width="1640" height="42" rx="6"/>
+  <text class="table-head-text" x="100" y="1517">Página</text>
+  <text class="table-head-text" x="530" y="1517">URL</text>
+  <text class="table-head-text" x="970" y="1517">Nivel</text>
+  <text class="table-head-text" x="1160" y="1517">Desde dónde se llega</text>
+  <line x1="510" y1="1490" x2="510" y2="2489" stroke="#d9d4c8"/>
+  <line x1="950" y1="1490" x2="950" y2="2489" stroke="#d9d4c8"/>
+  <line x1="1140" y1="1490" x2="1140" y2="2489" stroke="#d9d4c8"/>
+
+  <g class="table-row">
+    <rect x="80" y="1532" width="1640" height="29" fill="#fffdf7"/>
+    <text x="100" y="1552"><tspan class="table-page">Inicio</tspan><tspan class="table-url" x="530">/</tspan><tspan class="table-level" x="970">01 · Inicio</tspan><tspan x="1160">Logo, enlace de bienvenida y migas</tspan></text>
+  </g>
+  <g class="table-row">
+    <rect x="80" y="1561" width="1640" height="29" fill="#f1f0e8"/>
+    <text x="100" y="1581"><tspan class="table-page">Productos</tspan><tspan class="table-url" x="530">/productos</tspan><tspan class="table-level" x="970">02 · Página</tspan><tspan x="1160">Menú; acceso a categorías desde la barra lateral</tspan></text>
+  </g>
+  <g class="table-row">
+    <rect x="80" y="1590" width="1640" height="29" fill="#fffdf7"/>
+    <text x="100" y="1610"><tspan class="table-page">Mapa del sitio</tspan><tspan class="table-url" x="530">/mapa-del-sitio</tspan><tspan class="table-level" x="970">02 · Página</tspan><tspan x="1160">Menú superior, pie de página y migas</tspan></text>
+  </g>
+  <g class="table-row">
+    <rect x="80" y="1619" width="1640" height="29" fill="#f1f0e8"/>
+    <text x="100" y="1639"><tspan class="table-page">Contacto</tspan><tspan class="table-url" x="530">/contacto</tspan><tspan class="table-level" x="970">02 · Página</tspan><tspan x="1160">Menú superior, pie de página y migas</tspan></text>
+  </g>
+  <g class="table-row">
+    <rect x="80" y="1648" width="1640" height="29" fill="#fffdf7"/>
+    <text x="100" y="1668"><tspan class="table-page">Nosotros</tspan><tspan class="table-url" x="530">/nosotros</tspan><tspan class="table-level" x="970">02 · Página</tspan><tspan x="1160">Menú superior, pie de página y migas</tspan></text>
+  </g>
+  <g class="table-row">
+    <rect x="80" y="1677" width="1640" height="29" fill="#f1f0e8"/>
+    <text x="100" y="1697"><tspan class="table-page">Bienvenida (ancla)</tspan><tspan class="table-url" x="530">/#inicio</tspan><tspan class="table-level" x="970">02 · Ancla</tspan><tspan x="1160">Menú y pie de página</tspan></text>
+  </g>
+  <g class="table-row">
+    <rect x="80" y="1706" width="1640" height="29" fill="#fffdf7"/>
+    <text x="100" y="1726"><tspan class="table-page">Destacados (ancla)</tspan><tspan class="table-url" x="530">/#destacados</tspan><tspan class="table-level" x="970">02 · Ancla</tspan><tspan x="1160">Menú y pie de página</tspan></text>
+  </g>
+  <g class="table-row">
+    <rect x="80" y="1735" width="1640" height="29" fill="#f1f0e8"/>
+    <text x="100" y="1755"><tspan class="table-page">Categorías (ancla de inicio)</tspan><tspan class="table-url" x="530">/#categorias</tspan><tspan class="table-level" x="970">02 · Ancla</tspan><tspan x="1160">Menú y pie de página; tarjetas a cada categoría</tspan></text>
+  </g>
+  <g class="table-row">
+    <rect x="80" y="1764" width="1640" height="29" fill="#fffdf7"/>
+    <text x="100" y="1784"><tspan class="table-page">Nuestros artesanos (ancla)</tspan><tspan class="table-url" x="530">/#artesanos</tspan><tspan class="table-level" x="970">02 · Ancla</tspan><tspan x="1160">Sección de inicio; migas y regreso desde fichas</tspan></text>
+  </g>
+  <g class="table-row">
+    <rect x="80" y="1793" width="1640" height="29" fill="#f1f0e8"/>
+    <text x="100" y="1813"><tspan class="table-page">Beneficios (ancla)</tspan><tspan class="table-url" x="530">/#beneficios</tspan><tspan class="table-level" x="970">02 · Ancla</tspan><tspan x="1160">Menú y pie de página</tspan></text>
+  </g>
+  <g class="table-row">
+    <rect x="80" y="1822" width="1640" height="29" fill="#fffdf7"/>
+    <text x="100" y="1842"><tspan class="table-page">Llamado (ancla)</tspan><tspan class="table-url" x="530">/#llamado</tspan><tspan class="table-level" x="970">02 · Ancla</tspan><tspan x="1160">Menú y pie de página</tspan></text>
+  </g>
+  <g class="table-row">
+    <rect x="80" y="1851" width="1640" height="29" fill="#f1f0e8"/>
+    <text x="100" y="1871"><tspan class="table-page">Sombreros</tspan><tspan class="table-url" x="530">/categoria/sombreros</tspan><tspan class="table-level" x="970">03 · Categoría</tspan><tspan x="1160">Productos: barra lateral y otras categorías; migas</tspan></text>
+  </g>
+  <g class="table-row">
+    <rect x="80" y="1880" width="1640" height="29" fill="#fffdf7"/>
+    <text x="100" y="1900"><tspan class="table-page">Cerámica</tspan><tspan class="table-url" x="530">/categoria/ceramica</tspan><tspan class="table-level" x="970">03 · Categoría</tspan><tspan x="1160">Inicio (tarjeta), barra lateral y otras categorías; migas</tspan></text>
+  </g>
+  <g class="table-row">
+    <rect x="80" y="1909" width="1640" height="29" fill="#f1f0e8"/>
+    <text x="100" y="1929"><tspan class="table-page">Joyería</tspan><tspan class="table-url" x="530">/categoria/joyeria</tspan><tspan class="table-level" x="970">03 · Categoría</tspan><tspan x="1160">Productos: barra lateral y otras categorías; migas</tspan></text>
+  </g>
+  <g class="table-row">
+    <rect x="80" y="1938" width="1640" height="29" fill="#fffdf7"/>
+    <text x="100" y="1958"><tspan class="table-page">Textiles</tspan><tspan class="table-url" x="530">/categoria/textiles</tspan><tspan class="table-level" x="970">03 · Categoría</tspan><tspan x="1160">Productos: barra lateral y otras categorías; migas</tspan></text>
+  </g>
+  <g class="table-row">
+    <rect x="80" y="1967" width="1640" height="29" fill="#f1f0e8"/>
+    <text x="100" y="1987"><tspan class="table-page">Accesorios</tspan><tspan class="table-url" x="530">/categoria/accesorios</tspan><tspan class="table-level" x="970">03 · Categoría</tspan><tspan x="1160">Productos: barra lateral y otras categorías; migas</tspan></text>
+  </g>
+  <g class="table-row">
+    <rect x="80" y="1996" width="1640" height="29" fill="#fffdf7"/>
+    <text x="100" y="2016"><tspan class="table-page">Sombrero de paja toquilla</tspan><tspan class="table-url" x="530">/producto/1</tspan><tspan class="table-level" x="970">04 · Producto</tspan><tspan x="1160">Tarjeta de categoría / relacionados; anterior-siguiente; migas</tspan></text>
+  </g>
+  <g class="table-row">
+    <rect x="80" y="2025" width="1640" height="29" fill="#f1f0e8"/>
+    <text x="100" y="2045"><tspan class="table-page">Jarrón de cerámica</tspan><tspan class="table-url" x="530">/producto/2</tspan><tspan class="table-level" x="970">04 · Producto</tspan><tspan x="1160">Tarjeta de categoría / relacionados; anterior-siguiente; migas</tspan></text>
+  </g>
+  <g class="table-row">
+    <rect x="80" y="2054" width="1640" height="29" fill="#fffdf7"/>
+    <text x="100" y="2074"><tspan class="table-page">Aretes de filigrana</tspan><tspan class="table-url" x="530">/producto/3</tspan><tspan class="table-level" x="970">04 · Producto</tspan><tspan x="1160">Tarjeta de categoría / relacionados; anterior-siguiente; migas</tspan></text>
+  </g>
+  <g class="table-row">
+    <rect x="80" y="2083" width="1640" height="29" fill="#f1f0e8"/>
+    <text x="100" y="2103"><tspan class="table-page">Macana de Gualaceo</tspan><tspan class="table-url" x="530">/producto/4</tspan><tspan class="table-level" x="970">04 · Producto</tspan><tspan x="1160">Tarjeta de categoría / relacionados; anterior-siguiente; migas</tspan></text>
+  </g>
+  <g class="table-row">
+    <rect x="80" y="2112" width="1640" height="29" fill="#fffdf7"/>
+    <text x="100" y="2132"><tspan class="table-page">Taza de barro</tspan><tspan class="table-url" x="530">/producto/5</tspan><tspan class="table-level" x="970">04 · Producto</tspan><tspan x="1160">Tarjeta de categoría / relacionados; anterior-siguiente; migas</tspan></text>
+  </g>
+  <g class="table-row">
+    <rect x="80" y="2141" width="1640" height="29" fill="#f1f0e8"/>
+    <text x="100" y="2161"><tspan class="table-page">Bolso de paja</tspan><tspan class="table-url" x="530">/producto/6</tspan><tspan class="table-level" x="970">04 · Producto</tspan><tspan x="1160">Tarjeta de categoría / relacionados; anterior-siguiente; migas</tspan></text>
+  </g>
+  <g class="table-row">
+    <rect x="80" y="2170" width="1640" height="29" fill="#fffdf7"/>
+    <text x="100" y="2190"><tspan class="table-page">Chanclas Havaianas Slim Lila Pastel</tspan><tspan class="table-url" x="530">/producto/7</tspan><tspan class="table-level" x="970">04 · Producto</tspan><tspan x="1160">Tarjeta de categoría / relacionados; anterior-siguiente; migas</tspan></text>
+  </g>
+  <g class="table-row">
+    <rect x="80" y="2199" width="1640" height="29" fill="#f1f0e8"/>
+    <text x="100" y="2219"><tspan class="table-page">Estatua de cabra Huichol</tspan><tspan class="table-url" x="530">/producto/8</tspan><tspan class="table-level" x="970">04 · Producto</tspan><tspan x="1160">Tarjeta de categoría / relacionados; anterior-siguiente; migas</tspan></text>
+  </g>
+  <g class="table-row">
+    <rect x="80" y="2228" width="1640" height="29" fill="#fffdf7"/>
+    <text x="100" y="2248"><tspan class="table-page">Juego de Esferas Chaquira</tspan><tspan class="table-url" x="530">/producto/9</tspan><tspan class="table-level" x="970">04 · Producto</tspan><tspan x="1160">Tarjeta de categoría / relacionados; anterior-siguiente; migas</tspan></text>
+  </g>
+  <g class="table-row">
+    <rect x="80" y="2257" width="1640" height="29" fill="#f1f0e8"/>
+    <text x="100" y="2277"><tspan class="table-page">Cuenco de barro artesanal</tspan><tspan class="table-url" x="530">/producto/10</tspan><tspan class="table-level" x="970">04 · Producto</tspan><tspan x="1160">Tarjeta de categoría / relacionados; anterior-siguiente; migas</tspan></text>
+  </g>
+  <g class="table-row">
+    <rect x="80" y="2286" width="1640" height="29" fill="#fffdf7"/>
+    <text x="100" y="2306"><tspan class="table-page">Bolso de paja con asa tejida</tspan><tspan class="table-url" x="530">/producto/11</tspan><tspan class="table-level" x="970">04 · Producto</tspan><tspan x="1160">Tarjeta de categoría / relacionados; anterior-siguiente; migas</tspan></text>
+  </g>
+  <g class="table-row">
+    <rect x="80" y="2315" width="1640" height="29" fill="#f1f0e8"/>
+    <text x="100" y="2335"><tspan class="table-page">Aros</tspan><tspan class="table-url" x="530">/producto/12</tspan><tspan class="table-level" x="970">04 · Producto</tspan><tspan x="1160">Tarjeta de categoría / relacionados; anterior-siguiente; migas</tspan></text>
+  </g>
+  <g class="table-row">
+    <rect x="80" y="2344" width="1640" height="29" fill="#fffdf7"/>
+    <text x="100" y="2364"><tspan class="table-page">Collar</tspan><tspan class="table-url" x="530">/producto/13</tspan><tspan class="table-level" x="970">04 · Producto</tspan><tspan x="1160">Tarjeta de categoría / relacionados; anterior-siguiente; migas</tspan></text>
+  </g>
+  <g class="table-row">
+    <rect x="80" y="2373" width="1640" height="29" fill="#f1f0e8"/>
+    <text x="100" y="2393"><tspan class="table-page">Manos de Chordeleg</tspan><tspan class="table-url" x="530">/artesano/manos-de-chordeleg</tspan><tspan class="table-level" x="970">02 · Ficha</tspan><tspan x="1160">Inicio: sección #artesanos; migas y enlace de regreso</tspan></text>
+  </g>
+  <g class="table-row">
+    <rect x="80" y="2402" width="1640" height="29" fill="#fffdf7"/>
+    <text x="100" y="2422"><tspan class="table-page">Tejidos de Gualaceo</tspan><tspan class="table-url" x="530">/artesano/tejidos-de-gualaceo</tspan><tspan class="table-level" x="970">02 · Ficha</tspan><tspan x="1160">Inicio: sección #artesanos; migas y enlace de regreso</tspan></text>
+  </g>
+  <g class="table-row">
+    <rect x="80" y="2431" width="1640" height="29" fill="#f1f0e8"/>
+    <text x="100" y="2451"><tspan class="table-page">Paja Toquilla de Sígsig</tspan><tspan class="table-url" x="530">/artesano/paja-toquilla-de-sigsig</tspan><tspan class="table-level" x="970">02 · Ficha</tspan><tspan x="1160">Inicio: sección #artesanos; migas y enlace de regreso</tspan></text>
+  </g>
+  <g class="table-row">
+    <rect x="80" y="2460" width="1640" height="29" fill="#fffdf7"/>
+    <text x="100" y="2480"><tspan class="table-page">Página no encontrada (404)</tspan><tspan class="table-url" x="530">/404.html</tspan><tspan class="table-level" x="970">Sistema</tspan><tspan x="1160">Ruta inexistente; ofrece volver a Inicio, Productos o categorías</tspan></text>
+  </g>
+
+  <rect class="justificacion" x="80" y="2540" width="1640" height="270" rx="12"/>
+  <text class="justificacion-titulo" x="115" y="2585">¿Por qué está organizado así?</text>
+  <text class="justificacion-texto" x="115" y="2625">
+    <tspan x="115" dy="0">Organicé Tienda Austro de lo general a lo específico para que el visitante pueda comenzar en Inicio,</tspan>
+    <tspan x="115" dy="28">abrir el catálogo desde el menú y llegar a cada producto mediante su categoría y tarjeta. Contacto,</tspan>
+    <tspan x="115" dy="28">Nosotros y el mapa del sitio quedan como páginas paralelas, accesibles desde el menú y el pie.</tspan>
+    <tspan x="115" dy="28">Las fichas de artesanos parten de su sección en Inicio. Las migas permiten regresar por la jerarquía,</tspan>
+    <tspan x="115" dy="28">y los controles anterior / siguiente ayudan a recorrer el catálogo sin volver al listado. Las anclas</tspan>
+    <tspan x="115" dy="28">representan secciones internas de Inicio, no páginas separadas.</tspan>
+  </text>
+  <text class="texto-suave" x="90" y="2845">Fuente de rutas: menú principal, catálogo, artesanos y páginas estáticas de Tienda Austro.</text>
+</svg>
